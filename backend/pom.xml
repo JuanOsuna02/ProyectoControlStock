@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    POM.XML - Project Object Model
+    
+    ¿Qué es esto?
+    Este archivo le dice a Maven (herramienta de construcción de Java):
+    1. Qué librerías necesita descargar
+    2. Qué versión de Java usar
+    3. Cómo construir el proyecto
+    
+    Es como un package.json de Node.js, pero para Java.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 
+        PARENT: Heredamos configuración de Spring Boot
+        Esto nos ahorra escribir mucha configuración manual
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <!-- 
+        INFORMACIÓN DE NUESTRO PROYECTO
+        - groupId: Como el "apellido" del proyecto (nombre de tu empresa/organización)
+        - artifactId: El "nombre" del proyecto
+        - version: Versión actual
+    -->
+    <groupId>com.stock</groupId>
+    <artifactId>control-stock-backend</artifactId>
+    <version>1.0.0</version>
+    <name>Control Stock Backend</name>
+    <description>Sistema de control de stock con pedidos y WhatsApp</description>
+
+    <!-- 
+        PROPIEDADES: Variables que usamos en el proyecto
+        - java.version: Usamos Java 17 (versión moderna y estable)
+    -->
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- 
+        DEPENDENCIAS: Las librerías que necesitamos
+        Maven las descarga automáticamente de internet
+    -->
+    <dependencies>
+        
+        <!-- 
+            SPRING BOOT WEB
+            Para crear APIs REST (endpoints HTTP que el frontend consumirá)
+            Ejemplo: GET /api/productos, POST /api/pedidos
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 
+            SPRING DATA JPA
+            Para trabajar con bases de datos de forma fácil
+            JPA = Java Persistence API
+            Convierte objetos Java en tablas de base de datos automáticamente
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- 
+            SPRING WEBSOCKET
+            Para comunicación en tiempo real
+            El servidor puede enviar mensajes al frontend sin que éste pregunte
+            Útil para: "¡Nuevo pedido!" o "Stock actualizado"
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
+        </dependency>
+
+        <!-- 
+            H2 DATABASE
+            Base de datos en memoria para desarrollo
+            Ventajas:
+            - No necesitas instalar nada
+            - Se crea sola cuando inicias la app
+            - Perfecta para probar
+            Desventaja: Se borra cuando cierras la app
+        -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- 
+            POSTGRESQL
+            Base de datos real para producción
+            Cuando tu app esté lista, usarás esta en lugar de H2
+        -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- 
+            TWILIO SDK
+            Librería oficial de Twilio para enviar mensajes por WhatsApp
+            Twilio es un servicio que te da un número de WhatsApp
+            y te permite enviar mensajes desde tu código
+        -->
+        <dependency>
+            <groupId>com.twilio.sdk</groupId>
+            <artifactId>twilio</artifactId>
+            <version>9.14.0</version>
+        </dependency>
+
+        <!-- 
+            LOMBOK
+            Genera código automáticamente para no escribir tanto
+            En vez de escribir getters, setters, constructores...
+            Solo pones @Data y Lombok los crea por ti
+        -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- 
+            VALIDACIÓN
+            Para validar datos que llegan del frontend
+            Ejemplo: "El email debe ser válido", "El precio debe ser > 0"
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- 
+            DEVTOOLS
+            Herramientas de desarrollo
+            Recarga la app automáticamente cuando cambias código
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- 
+            TESTING
+            Para escribir tests automatizados
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- 
+        BUILD: Configuración de cómo se construye el proyecto
+        El plugin de Spring Boot empaqueta todo en un .jar ejecutable
+    -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
